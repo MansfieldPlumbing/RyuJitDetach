@@ -1,0 +1,2 @@
+# Preserve the carried experiment byte-for-byte from the archived source tree.
+/experiments/Emit-RyuJitDetachedPE.ps1 -text

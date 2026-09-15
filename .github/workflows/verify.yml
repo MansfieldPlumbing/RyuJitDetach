@@ -1,0 +1,26 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detached-pe:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore pinned PowerShell
+        run: dotnet tool restore
+
+      - name: Build and run all detached PE personalities
+        run: dotnet tool run pwsh -- -NoLogo -NoProfile -File ./tests/Test-DetachedPE.ps1
