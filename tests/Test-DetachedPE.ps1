@@ -23,6 +23,8 @@ function Test-PeShape {
     }
     $sectionCount = [BitConverter]::ToUInt16($bytes, $peOffset + 6)
     $optionalHeader = $peOffset + 24
+    $optionalHeaderMagic = [BitConverter]::ToUInt16($bytes, $optionalHeader)
+    if ($optionalHeaderMagic -ne 0x020B) { throw "Output is not PE32+: $Path" }
     $clrDirectory = $optionalHeader + 112 + (14 * 8)
     $clrRva = [BitConverter]::ToUInt32($bytes, $clrDirectory)
     $clrSize = [BitConverter]::ToUInt32($bytes, $clrDirectory + 4)

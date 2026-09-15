@@ -31,7 +31,7 @@ shim directly.
 | Personality | What it proves | Asserted exit code |
 | --- | --- | --- |
 | `Arithmetic` | A relocated RyuJIT leaf consumes the detached process ID and adds `0x1234`. | Detached process ID + `0x1234` |
-| `Publication` | The native shim opens and maps a named producer manifest, then passes its address to the RyuJIT leaf. | `73` in the self-contained test manifest |
+| `Publication` | The native shim opens and maps a named producer manifest, then passes its address to the RyuJIT leaf. | `73`, an arbitrary sentinel selected by the self-contained test |
 | `Remedy` | Authored IL enforces the bounded numeric identity and dispatch invariants encoded by the experiment. | `0` |
 | `CalculatorDisplay` | A RyuJIT leaf writes and reads the admitted inline UTF-16 display layout. | `0` |
 
